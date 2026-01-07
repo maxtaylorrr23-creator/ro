@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <title>VicRoads</title>
+    <style>
+        :root {
+            --vic-navy: #1d2b3a;
+            --vic-red: #e1251b;
+            --vic-green: #008751;
+            --vic-bg: #f8fafb;
+            --vic-mint: #C3E1BB;
+            --text-dark: #1c1c1e;
+            --text-light: #6e6e73;
+            --pin-bg: #f2f4f7;
+        }
+
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; outline: none; }
+        body { font-family: -apple-system, BlinkMacSystemFont, sans-serif; margin: 0; background: var(--vic-bg); color: var(--text-dark); height: 100vh; overflow: hidden; }
+
+        /* PASSCODE SCREEN - MATCHES IMAGE */
+        #screen-pin { 
+            position: fixed; inset: 0; background: white; z-index: 9999; 
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+        }
+        .pin-lock-icon { width: 60px; height: 60px; background: var(--vic-navy); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-bottom: 20px; }
+        .pin-header { font-size: 28px; font-weight: 700; margin-bottom: 8px; }
+        .pin-sub { font-size: 14px; color: var(--text-light); margin-bottom: 40px; text-align: center; padding: 0 40px; }
+        .pin-dots { display: flex; gap: 15px; margin-bottom: 50px; }
+        .pin-dot { width: 45px; height: 55px; border: 1.5px solid #d1d1d6; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 24px; }
+        .pin-dot.filled { border-color: var(--vic-navy); }
+        .pin-keypad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; width: 80%; max-width: 300px; }
+        .key { height: 60px; background: var(--pin-bg); border: none; border-radius: 12px; font-size: 22px; font-weight: 600; display: flex; align-items: center; justify-content: center; }
+        .key:active { background: #e2e4e7; }
+
+        /* MAIN APP CONTAINERS */
+        .screen { display: none; height: 100vh; width: 100vw; flex-direction: column; overflow-y: auto; padding-bottom: 100px; }
+        .screen.active { display: flex; }
+
+        /* HOME SCREEN */
+        .header
